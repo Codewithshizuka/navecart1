@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navcart | Luxury UK Streetwear 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-orange: #f37021;
+            --dark-blue: #0a192f;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--white); color: #333; overflow-x: hidden; }
+
+        /* Navigation */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+        .logo img { height: 45px; cursor: pointer; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { text-decoration: none; color: var(--dark-blue); font-weight: 500; font-size: 14px; text-transform: uppercase; transition: var(--transition); }
+        nav ul li a:hover { color: var(--primary-orange); }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .cart-icon { position: relative; cursor: pointer; }
+        #cart-count { position: absolute; top: -8px; right: -10px; background: var(--primary-orange); color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%; }
+
+        /* Hero Banner */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(to right, rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.2)), 
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; padding: 0 8%; color: white;
+        }
+        .hero-content h1 { font-size: 4.5rem; font-weight: 800; line-height: 1; margin-bottom: 20px; }
+        .btn-main { padding: 15px 40px; background: var(--primary-orange); color: white; text-decoration: none; font-weight: 700; border-radius: 5px; display: inline-block; transition: var(--transition); border: none; cursor: pointer; }
+        .btn-main:hover { background: var(--dark-blue); }
+
+        /* Collections Section */
+        .collections { padding: 60px 8%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .cat-card { height: 250px; position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; }
+        .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .cat-card:hover img { transform: scale(1.1); }
+        .cat-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; }
+
+        /* Product Grid */
+        .container { padding: 40px 8%; }
+        .section-header { margin-bottom: 40px; text-align: center; }
+        .section-header h2 { font-size: 2.5rem; color: var(--dark-blue); }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .product-card { background: #fff; transition: var(--transition); border-radius: 10px; overflow: hidden; border: 1px solid #f0f0f0; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 30px rgba(0,0,0,0.05); }
+        .product-img-container { height: 320px; overflow: hidden; position: relative; }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .product-info { padding: 20px; text-align: center; }
+        .product-info h3 { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+        .product-info .price { font-size: 1.1rem; font-weight: 700; color: var(--dark-blue); }
+
+        /* Modal */
+        #productModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: white; width: 100%; max-width: 800px; display: flex; border-radius: 15px; overflow: hidden; position: relative; }
+        .modal-left { flex: 1; background: #eee; }
+        .modal-left img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-right { flex: 1; padding: 40px; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+
+        footer { background: var(--dark-blue); color: white; padding: 60px 8%; text-align: center; }
+
+        @media (max-width: 768px) {
+            .collections { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .modal-content { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+            header { padding: 15px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><img src="logo.png" alt="Navcart"></div>
+        <nav>
+            <ul>
+                <li><a href="#">New Season</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#shop">Shop All</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-right">
+            <div class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ELEVATED <br><span style="color: var(--primary-orange);">ESSENTIALS</span></h1>
+            <p>Premium British Craftsmanship. Delivered Worldwide.</p>
+            <a href="#shop" class="btn-main">Shop The Drop</a>
+        </div>
+    </section>
+
+    <section class="collections" id="collections">
+        <div class="cat-card">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" alt="Jeans">
+            <div class="cat-overlay">Denim Jeans</div>
+        </div>
+        <div class="cat-card">
+            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80" alt="Shirts">
+            <div class="cat-overlay">Essential Shirts</div>
+        </div>
+        <div class="cat-card">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Hoodies">
+            <div class="cat-overlay">Urban Hoodies</div>
+        </div>
+    </section>
+
+    <div class="container" id="shop">
+        <div class="section-header">
+            <h2>The 2026 Collection</h2>
+            <p>Curated for the modern individual</p>
+        </div>
+        
+        <div class="product-grid" id="product-list">
+            </div>
+    </div>
+
+    <div id="productModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-left"><img id="modalImg" src=""></div>
+            <div class="modal-right">
+                <h2 id="modalTitle"></h2>
+                <p id="modalPrice" style="color:var(--primary-orange); font-size:1.5rem; font-weight:bold; margin:10px 0;"></p>
+                <p style="margin-bottom:20px; color:#555;">Fully breathable cotton fabric. Tailored fit for a sleek UK street look. Wash cold, hang dry.</p>
+                <button class="btn-main" onclick="addToCart()">Add To Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-weight: 800; font-size: 1.5rem; margin-bottom: 10px;">NAVCART</p>
+        <p>Your destination for premium UK fashion.</p>
+        <div style="margin: 20px 0; font-size: 1.2rem; display: flex; justify-content: center; gap: 20px;">
+            <i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-tiktok"></i>
+        </div>
+        <p style="opacity: 0.6; font-size: 0.8rem;">&copy; 2026 Navcart UK. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Midnight Slim Jeans", price: "£45.00", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Classic Oxford White", price: "£35.00", img: "https://images.unsplash.com/photo-1598033129183-c4f50c7176c8?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Heavyweight Grey Hoodie", price: "£55.00", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Desert Chino Pants", price: "£40.00", img: "https://images.unsplash.com/photo-1473966968600-fa804b869622?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Black Urban Parka", price: "£85.00", img: "https://images.unsplash.com/photo-1591047134402-23412241e441?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Striped Summer Shirt", price: "£30.00", img: "https://images.unsplash.com/photo-1596755094514-f87034a264c6?auto=format&fit=crop&w=500&q=80" },
+            { id: 7, name: "Distressed Denim", price: "£50.00", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" },
+            { id: 8, name: "Navy Knit Sweater", price: "£45.00", img: "https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?auto=format&fit=crop&w=500&q=80" },
+            { id: 9, name: "Graphic Street Tee", price: "£25.00", img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=500&q=80" },
+            { id: 10, name: "Leather Biker Jacket", price: "£110.00", img: "https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=500&q=80" },
+            { id: 11, name: "Beige Cargo Pants", price: "£45.00", img: "https://images.unsplash.com/photo-1519326844852-704caea5679e?auto=format&fit=crop&w=500&q=80" },
+            { id: 12, name: "Checkered Flannel", price: "£38.00", img: "https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=500&q=80" },
+            { id: 13, name: "Chelsea Suede Boots", price: "£75.00", img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=500&q=80" },
+            { id: 14, name: "Minimalist Watch", price: "£90.00", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" },
+            { id: 15, name: "Canvas Weekend Bag", price: "£60.00", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        const grid = document.getElementById('product-list');
+        let cartCount = 0;
+
+        products.forEach(p => {
+            grid.innerHTML += `
+                <div class="product-card" onclick="openProduct(${p.id})">
+                    <div class="product-img-container">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="price">${p.price}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        function openProduct(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalTitle').innerText = p.name;
+            document.getElementById('modalPrice').innerText = p.price;
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('productModal').style.display = 'none'; }
+        
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            alert("Added to cart! Total: " + cartCount);
+            closeModal();
+        }
+    </script>
+</body>
+</html>
